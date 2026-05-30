@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps v3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {{
+      --bg:      #0b0e14;
+      --surface: #131720;
+      --border:  #1e2533;
+      --text:    #a8b2c3;
+      --heading: #e6eaf3;
+      --accent:  #5b8dee;
+      --green:   #3fb950;
+      --cyan:    #39d5c4;
+      --muted:   #3d4a5c;
+    }}
+    * {{ margin:0; padding:0; box-sizing:border-box; }}
+    body {{ font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; font-size:14px; }}
+
+    .topbar {{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 2rem; height:52px;
+      background:var(--surface); border-bottom:1px solid var(--border);
+    }}
+    .topbar-brand {{ font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500; color:var(--heading); letter-spacing:.05em; }}
+    .topbar-brand span {{ color:var(--accent); }}
+    .pill {{
+      display:flex; align-items:center; gap:6px;
+      font-size:12px; padding:4px 10px; border-radius:4px;
+      background:rgba(63,185,80,.1); border:1px solid rgba(63,185,80,.25);
+      color:var(--green); font-family:'JetBrains Mono',monospace;
+    }}
+    .pill::before {{ content:''; width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); }}
+
+    .layout {{ display:grid; grid-template-columns:220px 1fr; height:calc(100vh - 52px); }}
+
+    .sidebar {{ background:var(--surface); border-right:1px solid var(--border); padding:1.5rem 0; }}
+    .sidebar-section {{ padding:0 1rem; margin-bottom:1.5rem; }}
+    .sidebar-label {{ font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding:0 .5rem; margin-bottom:.5rem; }}
+    .nav-item {{ display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:6px; font-size:13px; color:var(--text); margin-bottom:2px; }}
+    .nav-item.active {{ background:rgba(91,141,238,.12); color:var(--accent); }}
+    .nav-dot {{ width:6px; height:6px; border-radius:50%; background:var(--muted); flex-shrink:0; }}
+    .nav-item.active .nav-dot {{ background:var(--accent); }}
+
+    .main {{ padding:2rem; overflow-y:auto; }}
+    .page-title {{ font-size:18px; font-weight:600; color:var(--heading); margin-bottom:.25rem; }}
+    .page-sub {{ font-size:12px; color:var(--muted); margin-bottom:2rem; font-family:'JetBrains Mono',monospace; }}
+
+    .stats-row {{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }}
+    .stat-card {{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1.1rem 1.2rem; }}
+    .stat-card-label {{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.5rem; }}
+    .stat-card-value {{ font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:500; color:var(--heading); word-break:break-all; }}
+    .stat-card-value.green  {{ color:var(--green); }}
+    .stat-card-value.accent {{ color:var(--accent); }}
+    .stat-card-value.cyan   {{ color:var(--cyan); }}
+
+    .panel {{ background:var(--surface); border:1px solid var(--border); border-radius:8px; margin-bottom:1.5rem; }}
+    .panel-header {{ display:flex; align-items:center; justify-content:space-between; padding:.85rem 1.2rem; border-bottom:1px solid var(--border); }}
+    .panel-title {{ font-size:13px; font-weight:500; color:var(--heading); }}
+    .panel-body {{ padding:1.2rem; }}
+
+    .tag-grid {{ display:flex; flex-wrap:wrap; gap:.5rem; }}
+    .tag {{ font-family:'JetBrains Mono',monospace; font-size:11px; padding:4px 10px; border-radius:4px; border:1px solid var(--border); color:var(--text); background:var(--bg); }}
+    .tag.accent {{ border-color:rgba(91,141,238,.4); color:var(--accent); background:rgba(91,141,238,.06); }}
+    .tag.green  {{ border-color:rgba(63,185,80,.4);  color:var(--green);  background:rgba(63,185,80,.06); }}
+    .tag.cyan   {{ border-color:rgba(57,213,196,.4); color:var(--cyan);   background:rgba(57,213,196,.06); }}
+
+    .ep-table {{ width:100%; border-collapse:collapse; }}
+    .ep-table tr {{ border-bottom:1px solid var(--border); }}
+    .ep-table tr:last-child {{ border-bottom:none; }}
+    .ep-table td {{ padding:.6rem .5rem; font-size:13px; }}
+    .method-badge {{ font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:500; padding:2px 8px; border-radius:3px; background:rgba(63,185,80,.12); color:var(--green); border:1px solid rgba(63,185,80,.3); }}
+    .ep-path {{ font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:12px; }}
+    .ep-desc {{ color:var(--muted); font-size:12px; text-align:right; }}
+
+    @media(max-width:768px) {{
+      .layout {{ grid-template-columns:1fr; }}
+      .sidebar {{ display:none; }}
+      .stats-row {{ grid-template-columns:1fr 1fr; }}
+    }}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-brand">devops<span>-v3</span></div>
+    <div class="pill">ONLINE</div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">General</div>
+        <div class="nav-item active"><div class="nav-dot"></div>Dashboard</div>
+        <div class="nav-item"><div class="nav-dot"></div>Metrics</div>
+        <div class="nav-item"><div class="nav-dot"></div>Endpoints</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Infra</div>
+        <div class="nav-item"><div class="nav-dot"></div>Docker</div>
+        <div class="nav-item"><div class="nav-dot"></div>CI/CD</div>
+        <div class="nav-item"><div class="nav-dot"></div>Koyeb</div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="page-title">Infrastructure Dashboard</div>
+      <div class="page-sub">Sistemas Operativos II &mdash; Universidad Mariano Galvez</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-label">Status</div>
+          <div class="stat-card-value green">running</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Version</div>
+          <div class="stat-card-value accent">{version}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Environment</div>
+          <div class="stat-card-value">{env}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Unix Time</div>
+          <div class="stat-card-value cyan">{ts}</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Stack</div></div>
+        <div class="panel-body">
+          <div class="tag-grid">
+            <span class="tag accent">Rust</span>
+            <span class="tag accent">Actix-web</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Docker Swarm</span>
+            <span class="tag">Nginx</span>
+            <span class="tag green">GitHub Actions</span>
+            <span class="tag green">Docker Hub</span>
+            <span class="tag cyan">Koyeb</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">Grafana</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Endpoints</div></div>
+        <div class="panel-body">
+          <table class="ep-table">
+            <tr><td><span class="method-badge">GET</span></td><td class="ep-path">/</td><td class="ep-desc">Dashboard</td></tr>
+            <tr><td><span class="method-badge">GET</span></td><td class="ep-path">/health</td><td class="ep-desc">Health check</td></tr>
+            <tr><td><span class="method-badge">GET</span></td><td class="ep-path">/api/info</td><td class="ep-desc">System info</td></tr>
+            <tr><td><span class="method-badge">GET</span></td><td class="ep-path">/api/metrics</td><td class="ep-desc">Runtime metrics</td></tr>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
