@@ -1,4 +1,4 @@
-FROM rust:1.79-slim AS builder
+FROM rust:slim-bookworm AS builder
 
 WORKDIR /app
 COPY Cargo.toml ./
